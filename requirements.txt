@@ -1,0 +1,25 @@
+# Core dependencies (always required)
+# No core dependencies - pure Python standard library
+
+# PDF support
+pdfplumber>=0.10.0
+
+# Microsoft Office support
+python-docx>=0.8.11
+openpyxl>=3.0.0
+python-pptx>=0.6.21
+xlrd>=2.0.0
+
+# HTML support
+beautifulsoup4>=4.9.0
+
+# OCR support (optional)
+pytesseract>=0.3.10
+Pillow>=9.0.0
+
+# Development dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0
+black>=22.0.0
+flake8>=5.0.0
+mypy>=1.0.0

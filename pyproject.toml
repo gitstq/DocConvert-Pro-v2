@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docconvert-pro"
+version = "1.0.0"
+description = "Universal Document to Markdown Converter"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "DocConvert Team", email = "contact@docconvert.dev"}
+]
+keywords = ["markdown", "converter", "pdf", "docx", "excel", "powerpoint", "html", "ocr"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+pdf = ["pdfplumber>=0.10.0"]
+docx = ["python-docx>=0.8.11"]
+excel = ["openpyxl>=3.0.0", "xlrd>=2.0.0"]
+pptx = ["python-pptx>=0.6.21"]
+html = ["beautifulsoup4>=4.9.0"]
+ocr = ["pytesseract>=0.3.10", "Pillow>=9.0.0"]
+all = [
+    "pdfplumber>=0.10.0",
+    "python-docx>=0.8.11",
+    "openpyxl>=3.0.0",
+    "xlrd>=2.0.0",
+    "python-pptx>=0.6.21",
+    "beautifulsoup4>=4.9.0",
+    "pytesseract>=0.3.10",
+    "Pillow>=9.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+docconvert = "docconvert_pro.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/docconvert-pro"
+Documentation = "https://github.com/yourusername/docconvert-pro#readme"
+Repository = "https://github.com/yourusername/docconvert-pro"
+"Bug Tracker" = "https://github.com/yourusername/docconvert-pro/issues"
+
+[tool.setuptools]
+packages = ["docconvert_pro", "docconvert_pro.parsers"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
